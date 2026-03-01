@@ -1,0 +1,825 @@
+/* WorthIt Chrome Extension - Enhanced Modern Styles with Loading & Feedback */
+
+/* Loading Animation Styles */
+.worthit-loading-badge {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.05), 0 1px 6px rgba(0, 0, 0, 0.03);
+  max-width: 320px;
+  min-width: 280px;
+  z-index: 10000;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: worthit-pulse-loading 2s ease-in-out infinite;
+}
+
+.worthit-loading-badge.worthit-dark {
+  background: rgba(31, 41, 55, 0.95);
+  border-color: rgba(55, 65, 81, 0.8);
+  color: #f9fafb;
+}
+
+@keyframes worthit-pulse-loading {
+
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+.worthit-loading-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.worthit-loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(59, 130, 246, 0.2);
+  border-top: 3px solid #3b82f6;
+  border-radius: 50%;
+  animation: worthit-spin 1s linear infinite;
+}
+
+@keyframes worthit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.worthit-loading-text {
+  color: #6b7280;
+  font-weight: 500;
+  animation: worthit-loading-dots 1.5s ease-in-out infinite;
+}
+
+.worthit-dark .worthit-loading-text {
+  color: #9ca3af;
+}
+
+@keyframes worthit-loading-dots {
+
+  0%,
+  20% {
+    content: "Analyzing product";
+  }
+
+  40% {
+    content: "Analyzing product.";
+  }
+
+  60% {
+    content: "Analyzing product..";
+  }
+
+  80%,
+  100% {
+    content: "Analyzing product...";
+  }
+}
+
+/* Enhanced modern badge with compact design */
+.worthit-badge {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 12px 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.05), 0 1px 6px rgba(0, 0, 0, 0.03);
+  max-width: 320px;
+  min-width: 280px;
+  z-index: 10000;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  will-change: transform;
+  contain: layout style paint;
+}
+
+/* High visibility for high-risk items */
+.worthit-badge.worthit-high-risk {
+  position: sticky;
+  top: 20px;
+  border: 2px solid #ef4444;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.15), 0 4px 16px rgba(239, 68, 68, 0.1);
+  animation: worthit-attention-pulse 3s ease-in-out infinite;
+}
+
+@keyframes worthit-attention-pulse {
+
+  0%,
+  100% {
+    box-shadow: 0 8px 32px rgba(239, 68, 68, 0.15), 0 4px 16px rgba(239, 68, 68, 0.1);
+  }
+
+  50% {
+    box-shadow: 0 12px 40px rgba(239, 68, 68, 0.25), 0 6px 20px rgba(239, 68, 68, 0.15);
+  }
+}
+
+.worthit-badge:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07), 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+/* Dark mode optimizations */
+.worthit-badge.worthit-dark {
+  background: rgba(31, 41, 55, 0.95);
+  border-color: rgba(55, 65, 81, 0.8);
+  color: #f9fafb;
+  box-shadow: 0 3px 16px rgba(0, 0, 0, 0.15), 0 1px 6px rgba(0, 0, 0, 0.1);
+}
+
+.worthit-badge.worthit-dark:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.worthit-badge.worthit-dark.worthit-high-risk {
+  border-color: #ef4444;
+  box-shadow: 0 8px 32px rgba(239, 68, 68, 0.2), 0 4px 16px rgba(239, 68, 68, 0.15);
+}
+
+/* Compact header design with feedback button */
+.worthit-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.5);
+}
+
+.worthit-dark .worthit-header {
+  border-bottom-color: rgba(55, 65, 81, 0.5);
+}
+
+.worthit-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.worthit-icon {
+  width: 24px;
+  height: 24px;
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.25);
+}
+
+.worthit-title {
+  font-weight: 600;
+  font-size: 15px;
+  color: #1f2937;
+  letter-spacing: -0.01em;
+}
+
+.worthit-dark .worthit-title {
+  color: #f9fafb;
+}
+
+.worthit-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.worthit-feedback-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(241, 245, 249, 0.8);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  color: #64748b;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  title: "Share Feedback";
+}
+
+.worthit-feedback-btn:hover {
+  background: rgba(59, 130, 246, 0.1);
+  color: #3b82f6;
+  transform: scale(1.05);
+}
+
+.worthit-dark .worthit-feedback-btn {
+  background: rgba(55, 65, 81, 0.8);
+  color: #9ca3af;
+}
+
+.worthit-dark .worthit-feedback-btn:hover {
+  background: rgba(59, 130, 246, 0.2);
+  color: #60a5fa;
+}
+
+.worthit-toggle {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: rgba(241, 245, 249, 0.8);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 14px;
+  color: #64748b;
+  transition: all 0.2s ease;
+}
+
+.worthit-toggle:hover {
+  background: rgba(226, 232, 240, 0.9);
+  color: #475569;
+  transform: scale(1.05);
+}
+
+.worthit-dark .worthit-toggle {
+  background: rgba(55, 65, 81, 0.8);
+  color: #9ca3af;
+}
+
+.worthit-dark .worthit-toggle:hover {
+  background: rgba(75, 85, 99, 0.9);
+  color: #d1d5db;
+}
+
+/* Enhanced Currency Conversion Display */
+.worthit-currency-conversion {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  animation: worthit-slide-in 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.worthit-dark .worthit-currency-conversion {
+  background: linear-gradient(135deg, rgba(59, 130, 246, 0.15) 0%, rgba(16, 185, 129, 0.15) 100%);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.worthit-converted-price {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.worthit-converted-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.worthit-dark .worthit-converted-label {
+  color: #9ca3af;
+}
+
+.worthit-converted-amount {
+  font-size: 18px;
+  font-weight: 700;
+  color: #059669;
+  text-shadow: 0 1px 2px rgba(5, 150, 105, 0.1);
+}
+
+.worthit-dark .worthit-converted-amount {
+  color: #10b981;
+}
+
+.worthit-conversion-details {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.worthit-dark .worthit-conversion-details {
+  color: #9ca3af;
+}
+
+.worthit-original-price {
+  font-weight: 500;
+}
+
+.worthit-exchange-rate {
+  font-weight: 600;
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.1);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.worthit-dark .worthit-exchange-rate {
+  color: #60a5fa;
+  background: rgba(59, 130, 246, 0.2);
+}
+
+/* Currency conversion indicator */
+.worthit-currency-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #6b7280;
+  margin-bottom: 8px;
+  padding: 4px 8px;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 6px;
+  border: 1px solid rgba(59, 130, 246, 0.2);
+}
+
+.worthit-dark .worthit-currency-info {
+  color: #9ca3af;
+  background: rgba(59, 130, 246, 0.15);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.worthit-currency-icon {
+  font-size: 10px;
+}
+
+/* Horizontal layout for main display */
+.worthit-main-display {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.worthit-score-section {
+  flex-shrink: 0;
+}
+
+.worthit-progress-ring {
+  position: relative;
+  display: inline-block;
+}
+
+.worthit-ring-svg {
+  width: 80px;
+  height: 80px;
+  transform: scale(1);
+  transition: transform 0.3s ease;
+}
+
+.worthit-progress-ring:hover .worthit-ring-svg {
+  transform: scale(1.05);
+}
+
+.worthit-progress-circle {
+  transition: stroke-dashoffset 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.worthit-pulse-dot {
+  filter: drop-shadow(0 0 3px rgba(59, 130, 246, 0.4));
+}
+
+.worthit-score-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  text-align: center;
+}
+
+.worthit-score-number {
+  font-size: 18px;
+  font-weight: 800;
+  color: #1f2937;
+  line-height: 1;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.worthit-dark .worthit-score-number {
+  color: #f9fafb;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.worthit-score-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  margin-top: 1px;
+}
+
+.worthit-dark .worthit-score-label {
+  color: #9ca3af;
+}
+
+/* Horizontal metrics layout */
+.worthit-metrics-horizontal {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.worthit-metric-compact {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(248, 250, 252, 0.6);
+  border: 1px solid rgba(226, 232, 240, 0.4);
+  border-radius: 8px;
+  padding: 8px 12px;
+  transition: all 0.2s ease;
+}
+
+.worthit-metric-compact:hover {
+  background: rgba(241, 245, 249, 0.7);
+  border-color: rgba(203, 213, 225, 0.6);
+  transform: translateY(-0.5px);
+}
+
+.worthit-dark .worthit-metric-compact {
+  background: rgba(55, 65, 81, 0.4);
+  border-color: rgba(75, 85, 99, 0.4);
+}
+
+.worthit-dark .worthit-metric-compact:hover {
+  background: rgba(75, 85, 99, 0.5);
+  border-color: rgba(107, 114, 128, 0.5);
+}
+
+.worthit-label-compact {
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.worthit-dark .worthit-label-compact {
+  color: #9ca3af;
+}
+
+.worthit-value-compact {
+  font-weight: 700;
+  color: #1e293b;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+}
+
+.worthit-dark .worthit-value-compact {
+  color: #f1f5f9;
+}
+
+.worthit-value-container-compact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.worthit-edit-hint-compact {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-size: 10px;
+  color: #6b7280;
+}
+
+.worthit-editable:hover .worthit-edit-hint-compact {
+  opacity: 0.8;
+}
+
+.worthit-uses-value {
+  outline: none;
+  border-radius: 4px;
+  padding: 2px 6px;
+  min-width: 40px;
+  text-align: right;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.worthit-uses-value:focus {
+  background: rgba(219, 234, 254, 0.8);
+  color: #1e40af;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.worthit-dark .worthit-uses-value:focus {
+  background: rgba(30, 58, 138, 0.5);
+  color: #bfdbfe;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.3);
+}
+
+/* Compact status indicators */
+.worthit-status-compact {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.worthit-indicator-compact {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(248, 250, 252, 0.5);
+  border: 1px solid transparent;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  flex: 1;
+  justify-content: center;
+  opacity: 0.4;
+  transform: scale(0.95);
+  font-size: 11px;
+}
+
+.worthit-indicator-compact.active {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.worthit-indicator-compact[data-status="good"].active {
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  border-color: #10b981;
+  color: #166534;
+}
+
+.worthit-indicator-compact[data-status="okay"].active {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #f59e0b;
+  color: #92400e;
+}
+
+.worthit-indicator-compact[data-status="bad"].active {
+  background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+  border-color: #ef4444;
+  color: #991b1b;
+}
+
+.worthit-dark .worthit-indicator-compact {
+  background: rgba(55, 65, 81, 0.4);
+}
+
+.worthit-dark .worthit-indicator-compact[data-status="good"].active {
+  background: linear-gradient(135deg, rgba(6, 78, 59, 0.7) 0%, rgba(4, 120, 87, 0.5) 100%);
+  border-color: #10b981;
+  color: #6ee7b7;
+}
+
+.worthit-dark .worthit-indicator-compact[data-status="okay"].active {
+  background: linear-gradient(135deg, rgba(120, 53, 15, 0.7) 0%, rgba(180, 83, 9, 0.5) 100%);
+  border-color: #f59e0b;
+  color: #fcd34d;
+}
+
+.worthit-dark .worthit-indicator-compact[data-status="bad"].active {
+  background: linear-gradient(135deg, rgba(127, 29, 29, 0.7) 0%, rgba(185, 28, 28, 0.5) 100%);
+  border-color: #ef4444;
+  color: #fca5a5;
+}
+
+.worthit-indicator-icon-compact {
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1;
+}
+
+.worthit-indicator-text-compact {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2px;
+  line-height: 1;
+}
+
+/* Regret delay popup styles */
+.worthit-regret-popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 999999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.worthit-popup-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+.worthit-popup-content {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.worthit-dark .worthit-popup-content {
+  background: #1f2937;
+  color: #f3f4f6;
+}
+
+.worthit-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.worthit-popup-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1f2937;
+}
+
+.worthit-dark .worthit-popup-header h3 {
+  color: #f3f4f6;
+}
+
+.worthit-popup-close {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #6b7280;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.worthit-popup-close:hover {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.worthit-dark .worthit-popup-close:hover {
+  background: #374151;
+  color: #d1d5db;
+}
+
+.worthit-popup-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.worthit-btn {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.worthit-btn-wishlist {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.worthit-btn-wishlist:hover {
+  background: #bfdbfe;
+}
+
+.worthit-btn-delay {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.worthit-btn-delay:hover {
+  background: #fde68a;
+}
+
+.worthit-btn-proceed {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.worthit-btn-proceed:hover {
+  background: #fecaca;
+}
+
+/* Smooth entrance animation */
+.worthit-badge {
+  animation: worthit-slide-in 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes worthit-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Loading to badge transition */
+.worthit-loading-badge.worthit-transitioning {
+  animation: worthit-morph-to-badge 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes worthit-morph-to-badge {
+  from {
+    max-width: 280px;
+    min-width: 280px;
+  }
+
+  to {
+    max-width: 320px;
+    min-width: 320px;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .worthit-main-display {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .worthit-metrics-horizontal {
+    width: 100%;
+  }
+
+  .worthit-badge,
+  .worthit-loading-badge {
+    min-width: 280px;
+    max-width: 100%;
+  }
+
+  .worthit-currency-conversion {
+    padding: 10px 12px;
+  }
+
+  .worthit-converted-amount {
+    font-size: 16px;
+  }
+}
+
+/* Performance optimizations */
+.worthit-badge *,
+.worthit-loading-badge * {
+  box-sizing: border-box;
+}
+
+/* Hide old vertical layout styles */
+.worthit-score-display,
+.worthit-status-indicators,
+.worthit-metrics {
+  display: none;
+}
